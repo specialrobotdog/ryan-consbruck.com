@@ -148,23 +148,24 @@ const setRowOpen = (btn, open) => {
   d.classList.toggle('open', open);
   d.inert = !open;
 };
-// Keep a row still on screen while a panel above it collapses.
-const holdInPlace = el => {
-  let top = el.getBoundingClientRect().top;
-  const end = performance.now() + 700;
-  const step = () => {
-    const now = el.getBoundingClientRect().top;
-    if (now !== top) scrollBy({ top: now - top, behavior: "instant" });
-    top = el.getBoundingClientRect().top;
-    if (performance.now() < end) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-};
+// Close other open rows. A panel above the row you're on closes instantly, and the page
+// shifts once by the same amount, so that row stays still. (Correcting the scroll on every
+// frame fought touch scrolling on iPhone and made the list jump.)
 const closeOthers = (keep, anchor) => {
   const open = xRows.filter(b => b !== keep && b.getAttribute('aria-expanded') === 'true');
   if (!open.length) return;
-  if (anchor) holdInPlace(anchor);
-  open.forEach(b => setRowOpen(b, false));
+  const before = anchor ? anchor.getBoundingClientRect().top : 0;
+  open.forEach(b => {
+    const d = document.getElementById(b.getAttribute('aria-controls'));
+    const above = anchor && d && (d.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if (above) d.style.transition = 'none';
+    setRowOpen(b, false);
+    if (above) { void d.offsetHeight; requestAnimationFrame(() => { d.style.transition = ''; }); }
+  });
+  if (anchor) {
+    const shift = anchor.getBoundingClientRect().top - before;
+    if (shift) scrollBy({ top: shift, behavior: 'instant' });
+  }
 };
 xRows.forEach(btn => {
   btn.addEventListener('click', () => {
