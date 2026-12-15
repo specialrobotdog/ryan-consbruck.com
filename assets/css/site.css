@@ -38,7 +38,8 @@ main{flex:1}
 .logo b{font-weight:inherit}
 .nav{display:flex;gap:28px}
 .nav a{color:var(--mute);transition:color .15s}
-.nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink)}
+@media (hover:hover){.nav a:hover{color:var(--ink)}}
 .menu-btn{display:none;width:40px;height:40px;place-items:center;margin-right:-8px}
 .menu-btn svg{width:22px;height:22px}
 .menu-btn .icon-close{display:none}
@@ -47,7 +48,7 @@ main{flex:1}
 .footer{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:32px;padding-bottom:40px;margin-top:clamp(120px,14vw,200px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 .footer-name{color:var(--ink)}
 .footer-links{display:flex;gap:24px}
-.footer-links a:hover{color:var(--ink)}
+@media (hover:hover){.footer-links a:hover{color:var(--ink)}}
 
 /* Shared text */
 .eyebrow{font-size:14px;color:var(--accent-text,var(--accent));white-space:pre-wrap}
@@ -58,7 +59,7 @@ main{flex:1}
 /* Home: hero statement and facts row */
 .hero-home{padding:clamp(120px,20vh,220px) 0 clamp(80px,10vw,140px)}
 .inline-link{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;transition:color .2s}
-.inline-link:hover{color:var(--mute)}
+@media (hover:hover){.inline-link:hover{color:var(--mute)}}
 /* Three short lines of similar length; each line stays whole. On desktop the longest line fills columns 1 to 8 (ends at the column 9 line); on small screens it fills the width. */
 .hero-home h1{font-weight:500;font-size:clamp(28px,5.3vw,76px);line-height:1;letter-spacing:-.045em}
 @media (max-width:900px){.hero-home h1{font-size:7.6vw}}
@@ -97,10 +98,13 @@ main{flex:1}
 .row{position:relative;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
 .row::before{content:"";position:absolute;inset:-1px calc(-1 * var(--row-pad,16px));background:var(--accent);opacity:0;transition:opacity .15s;z-index:0}
 .row>*{position:relative;z-index:1}
-:is(a,button).row:hover,:is(a,button).row:focus-visible{color:var(--on-accent);outline:none}
-:is(a,button).row:hover::before,:is(a,button).row:focus-visible::before{opacity:1}
-:is(a,button).row:hover :is(.row-blurb,.row-role,.ph),:is(a,button).row:focus-visible :is(.row-blurb,.row-role,.ph){color:var(--on-accent)}
-a.row:hover .arrow{transform:translateX(4px)}
+:is(a,button).row:focus-visible{color:var(--on-accent);outline:none}
+@media (hover:hover){:is(a,button).row:hover{color:var(--on-accent);outline:none}}
+:is(a,button).row:focus-visible::before{opacity:1}
+@media (hover:hover){:is(a,button).row:hover::before{opacity:1}}
+:is(a,button).row:focus-visible :is(.row-blurb,.row-role,.ph){color:var(--on-accent)}
+@media (hover:hover){:is(a,button).row:hover :is(.row-blurb,.row-role,.ph){color:var(--on-accent)}}
+@media (hover:hover){a.row:hover .arrow{transform:translateX(4px)}}
 .row-main{display:flex;flex-direction:column;gap:4px}
 .row-name{font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.01em}
 .row-blurb{font-size:14px;color:var(--mute)}
@@ -142,7 +146,7 @@ button.row{width:100%;font:inherit;color:inherit;text-align:left;background:none
 .rows span:first-child{white-space:nowrap}
 .rows span:last-child{color:var(--mute);text-align:right}
 .links{display:flex;flex-direction:column;gap:12px}
-.links a:hover .arrow{transform:translate(3px,-3px)}
+@media (hover:hover){.links a:hover .arrow{transform:translate(3px,-3px)}}
 
 /* Case study: title */
 .p-title{display:grid;grid-template-columns:var(--cols);gap:var(--gap);align-items:end;padding:clamp(100px,16vh,180px) 0 clamp(56px,7vw,96px)}
@@ -204,15 +208,18 @@ video.shot{display:block;width:100%;height:auto;background:#000}
 .next{position:relative;z-index:0;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:calc(clamp(100px,12vw,160px) + 48px) 0 calc(clamp(120px,14vw,200px) + 40px)}
 body:has(a.next) .footer{margin-top:0}
 .next::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--next-accent,var(--ink));opacity:0;transition:opacity .2s;z-index:-1}
-.next:hover,.next:focus-visible{color:var(--on-accent);outline:none}
-.next:hover::before,.next:focus-visible::before{opacity:1}
-.next:hover .eyebrow,.next:focus-visible .eyebrow{color:var(--on-accent)}
+.next:focus-visible{color:var(--on-accent);outline:none}
+@media (hover:hover){.next:hover{color:var(--on-accent);outline:none}}
+.next:focus-visible::before{opacity:1}
+@media (hover:hover){.next:hover::before{opacity:1}}
+.next:focus-visible .eyebrow{color:var(--on-accent)}
+@media (hover:hover){.next:hover .eyebrow{color:var(--on-accent)}}
 .next-copy{display:flex;flex-direction:column}
 .next .eyebrow{color:var(--mute)}
 .next-name{font-weight:500;font-size:clamp(44px,7vw,112px);letter-spacing:-.045em;line-height:.95;margin-top:12px}
 .next-cta{font-size:14px}
 .next-cta span{display:inline-block;margin-left:8px;transition:transform .2s var(--ease)}
-.next:hover .next-cta span{transform:translateX(4px)}
+@media (hover:hover){.next:hover .next-cta span{transform:translateX(4px)}}
 
 /* Grid placement: main content on columns 1 to 8, secondary content on 9 to 12 */
 .facts>div{grid-column:span 4}
