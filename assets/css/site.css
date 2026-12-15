@@ -178,14 +178,8 @@ video.shot{display:block;width:100%;height:auto;background:#000}
 .phones.labeled{gap:clamp(16px,2.6vw,50px)}
 .phones figure{margin:0}
 .phones figure .shot{display:block;width:100%;height:auto}
-.phones figcaption{margin-top:clamp(14px,1.6vw,28px);font-size:clamp(17px,1.4vw,26px);line-height:1.25;color:var(--ink)}
-/* Annotated image: a live-text note and a thin line, placed by percentage over the artwork. */
-.stage.bleed-bottom{padding-bottom:0}
-.noted{position:relative;container-type:inline-size}
-.noted .shot{display:block;width:100%;height:auto}
-.note{position:absolute;transform:translateY(-50%);margin:0;font-size:1.25cqw;line-height:1.25;color:var(--ink)}
-.note-line{position:absolute;height:1.5px;margin-top:-.75px;background:#ff8200}
-.note-line::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;border-radius:50%;background:inherit;transform:translate(-50%,-50%)}
+.phones .card{border-radius:4.75%/3%}
+.phones figcaption{padding-bottom:.3em;margin-top:clamp(14px,1.6vw,28px);font-size:clamp(17px,1.4vw,26px);line-height:1.25;color:var(--ink)}
 .cap{font-size:14px;color:var(--mute);margin-top:16px;max-width:var(--measure)}
 
 /* Case study: chapter text */
@@ -253,9 +247,6 @@ body:has(a.next) .footer{margin-top:0}
   .duo[style]{grid-template-columns:1fr !important}
   .phones{display:flex;gap:16px;width:auto;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .phones::-webkit-scrollbar{display:none}
-  .pan{margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .pan::-webkit-scrollbar{display:none}
-  .pan .noted{width:1060px}
   .phones>*{flex:0 0 72%;min-width:0;scroll-snap-align:start}
   .list-head>:nth-child(1),.row>:nth-child(1){grid-column:1/10}
   .list-head>:nth-child(3),.row>:nth-child(3){grid-column:10/13}
