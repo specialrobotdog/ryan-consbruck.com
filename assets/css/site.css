@@ -1,0 +1,261 @@
+/* Ryan Consbruck portfolio, v3 (12 Dec 2026).
+   Base: Direction B dark. Toned down for a professional read, after johnjungkim.com:
+   medium-weight type, small UI text, hairline rules, no heavy shadows.
+   Kept from consbruck.projects: the index list as the homepage and the color takeover.
+   Each project sets its own --accent (on the list row and on its page's <body>).
+
+   Type: Area Normal, Adobe Fonts kit izv4rsh. This file asks for 400 and 500.
+   The kit only has 600/800/900 today, so text renders at 600 until 400/500 are added.
+   Line length: about 7 words a line (--measure).
+   Older versions: site-v1-dark.css, site-v2-light.css. */
+
+:root{
+  --bg:#0f100f; --ink:#f1efe9; --body:#c9c7c0; --mute:#8f8d86; --line:#2a2b29; --panel:#181917;
+  --paper:#f1efe9; --paper-ink:#151515; --paper-mute:#6d6b66; --paper-line:#d8d4cb;
+  --accent:#f1efe9; --on-accent:#111;
+  --max:1280px; --gutter:clamp(20px,5vw,80px); --measure:25ch;
+  /* Grid: 12 columns, 24px gaps. Two anchor lines: column 1 and column 9 (two thirds across).
+     Everything secondary (roles, summaries, body text, facts) starts on column 9. */
+  --cols:repeat(12,minmax(0,1fr)); --gap:24px;
+  --font:'area-normal','Figtree',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:400;font-size:17px;line-height:1.55}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:100%;max-width:calc(var(--max) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+.site{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:20;background:var(--bg);transition:box-shadow .2s}
+.site-header.is-scrolled{box-shadow:0 1px 0 var(--line)}
+.header{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:14px}
+.logo{font-weight:700}
+.logo b{font-weight:inherit}
+.nav{display:flex;gap:28px}
+.nav a{color:var(--mute);transition:color .15s}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
+.menu-btn{display:none;width:40px;height:40px;place-items:center;margin-right:-8px}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn .icon-close{display:none}
+
+/* Footer */
+.footer{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:32px;padding-bottom:40px;margin-top:clamp(120px,14vw,200px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.footer-name{color:var(--ink)}
+.footer-links{display:flex;gap:24px}
+.footer-links a:hover{color:var(--ink)}
+
+/* Shared text */
+.eyebrow{font-size:14px;color:var(--accent-text,var(--accent));white-space:pre-wrap}
+.lede{font-size:clamp(19px,1.6vw,22px);line-height:1.4;max-width:var(--measure)}
+.ph{color:var(--mute);font-style:italic}
+.arrow{display:inline-block;margin-left:.35em;transition:transform .2s var(--ease)}
+
+/* Home: hero statement and facts row */
+.hero-home{padding:clamp(120px,20vh,220px) 0 clamp(80px,10vw,140px)}
+.inline-link{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;transition:color .2s}
+.inline-link:hover{color:var(--mute)}
+/* Three short lines of similar length; each line stays whole. On desktop the longest line fills columns 1 to 8 (ends at the column 9 line); on small screens it fills the width. */
+.hero-home h1{font-weight:500;font-size:clamp(28px,5.3vw,76px);line-height:1;letter-spacing:-.045em}
+@media (max-width:900px){.hero-home h1{font-size:7.6vw}}
+.hero-home h1>span{white-space:nowrap}
+.facts{display:grid;grid-template-columns:var(--cols);gap:var(--gap);margin-top:clamp(56px,7vw,96px);font-size:14px}
+.facts div{border-top:1px solid var(--line);padding-top:14px}
+.facts dt{color:var(--mute);margin-bottom:4px}
+.facts dd{font-variant-numeric:tabular-nums}
+
+/* Motion. Hidden states only apply once site.js has run (html.js), so pages still read without JS. */
+.lines>span{display:block}
+.js .lines>span{opacity:0;transform:translateY(.35em);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.js .lines>span:nth-child(2){transition-delay:.12s}
+.js .loaded .lines>span{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .stage.reveal{transform:none}
+.js .stage.reveal .shot{transform:scale(1.035);transition:transform 1.4s var(--ease)}
+.js .stage.reveal.in .shot{transform:none}
+
+/* Home: preview that follows the cursor over a project row */
+.preview{position:fixed;left:0;top:0;z-index:30;width:min(360px,28vw);aspect-ratio:16/10;border-radius:4px;overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(var(--px,0),var(--py,0),0) scale(.92);transition:opacity .25s,transform .35s var(--ease);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.preview.on{opacity:1;transform:translate3d(var(--px,0),var(--py,0),0) scale(1)}
+.preview>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .25s}
+.preview>.on{opacity:1}
+/* Type-only card for projects without images yet */
+.detail-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.pv-card{display:flex;align-items:flex-end;padding:20px;background:var(--c);color:var(--on-accent);font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+@media (hover:none),(max-width:900px){.preview{display:none}}
+
+/* Home: project index (the consbruck.projects list) */
+.list{position:relative;z-index:0}
+.list-head,.row{display:grid;grid-template-columns:var(--cols);gap:var(--gap)}
+.list-head{font-size:13px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.list-head span:last-child,.row-year{text-align:right}
+.row{position:relative;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.row::before{content:"";position:absolute;inset:-1px calc(-1 * var(--row-pad,16px));background:var(--accent);opacity:0;transition:opacity .15s;z-index:0}
+.row>*{position:relative;z-index:1}
+:is(a,button).row:hover,:is(a,button).row:focus-visible{color:var(--on-accent);outline:none}
+:is(a,button).row:hover::before,:is(a,button).row:focus-visible::before{opacity:1}
+:is(a,button).row:hover :is(.row-blurb,.row-role,.ph),:is(a,button).row:focus-visible :is(.row-blurb,.row-role,.ph){color:var(--on-accent)}
+a.row:hover .arrow{transform:translateX(4px)}
+.row-main{display:flex;flex-direction:column;gap:4px}
+.row-name{font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.01em}
+.row-blurb{font-size:14px;color:var(--mute)}
+.row-role{font-size:14px;color:var(--body)}
+.row-year{font-size:14px}
+.row.soon .row-name,.row.soon .row-role,.row.soon .row-year{color:var(--mute)}
+/* Rows without a case study: a button that opens details in place */
+button.row{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.detail.open{grid-template-rows:1fr}
+.detail-in{overflow:hidden;min-height:0}
+.detail-grid{display:grid;grid-template-columns:var(--cols);gap:var(--gap);padding:32px 0 48px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .55s var(--ease)}
+.detail.open .detail-grid{opacity:1;transform:none;transition-delay:.12s}
+.detail-card{grid-column:1/9;position:relative;overflow:hidden;aspect-ratio:21/9;border-radius:4px;background:var(--accent);color:var(--on-accent);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.4vw,32px);font-weight:500;font-size:clamp(28px,3.4vw,52px);line-height:1;letter-spacing:-.03em}
+.detail-card-note{font-size:13px;letter-spacing:0;font-weight:400;opacity:.6}
+.detail-text{grid-column:9/13;font-size:15px;color:var(--body);line-height:1.5}
+.detail-text dl{margin-top:24px;border-top:1px solid var(--line)}
+.detail-text dl div{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.detail-text dt{color:var(--mute)}
+.detail-note{margin-top:16px;font-size:13px;color:var(--accent-text,var(--accent))}
+.list-label{font-size:13px;color:var(--mute);margin-top:clamp(80px,10vw,120px);padding-bottom:16px;border-bottom:1px solid var(--line)}
+
+/* Color takeover: the clicked row's accent floods the screen, then the project page fades it out */
+.flood{position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--flood,#f1efe9);clip-path:circle(0 at var(--fx,50%) var(--fy,50%));transition:clip-path .6s var(--ease)}
+.flood.go{clip-path:circle(150vmax at var(--fx,50%) var(--fy,50%))}
+.flood.in{clip-path:none;transition:opacity .7s ease .1s}
+.flood.in.out{opacity:0}
+
+/* About, after johnjungkim.com: label left, content right */
+.page-title{padding:clamp(100px,16vh,180px) 0 clamp(56px,7vw,96px)}
+.page-title h1{font-weight:500;font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.035em}
+.sec{display:grid;grid-template-columns:var(--cols);gap:var(--gap);padding:32px 0 clamp(72px,9vw,120px);border-top:1px solid var(--line)}
+.sec h2{font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:-.01em}
+.sec .copy p{color:var(--body);max-width:var(--measure)}
+.sec .copy p+p{margin-top:1em}
+.rows{list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows li:first-child{padding-top:0}
+.rows span:first-child{white-space:nowrap}
+.rows span:last-child{color:var(--mute);text-align:right}
+.links{display:flex;flex-direction:column;gap:12px}
+.links a:hover .arrow{transform:translate(3px,-3px)}
+
+/* Case study: title */
+.p-title{display:grid;grid-template-columns:var(--cols);gap:var(--gap);align-items:end;padding:clamp(100px,16vh,180px) 0 clamp(56px,7vw,96px)}
+.p-title h1{font-weight:500;font-size:clamp(56px,8vw,128px);line-height:.95;letter-spacing:-.045em;margin-top:16px}
+.specs{margin-top:32px;border-top:1px solid var(--line);font-size:14px}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.specs dt{color:var(--mute)}
+.specs dd{text-align:right}
+
+/* Case study: work shown big, edge to edge on a slightly lighter stage.
+   Full-bleed trick: negative margin out to the window edge, equal padding back in,
+   so the content inside lines up exactly with the page grid. */
+.stage{background:var(--panel);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:clamp(24px,6vw,104px) calc(50vw - 50%)}
+.stage + .stage{margin-top:2px}
+.shot{border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+.shot.flat{border-radius:0;box-shadow:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.duo{display:grid;grid-template-columns:848fr 412fr;gap:var(--gap);align-items:start}
+/* Module library (see modules.html): full width image, 3-up phones, full width diagram, horizontal scroll, 2-up images, video. */
+video.shot{display:block;width:100%;height:auto;background:#000}
+.stage.diagram{padding-top:0;padding-bottom:0;background:none}
+.diagram .shot{border-radius:0;box-shadow:none}
+.hscroll{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x proximity;margin-right:calc(50% - 50vw);padding-right:calc(50vw - 50%);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.hscroll>*{flex:0 0 auto;height:clamp(320px,44vw,640px);width:auto;max-width:none;scroll-snap-align:start}
+.mod-label{display:flex;justify-content:space-between;gap:24px;padding:56px 0 16px;font-size:14px;color:var(--mute)}
+.mod-label b{font-weight:500;color:var(--ink)}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);width:calc((100% - 11 * var(--gap)) / 12 * 8 + 7 * var(--gap));margin:0 auto}
+.cap{font-size:14px;color:var(--mute);margin-top:16px;max-width:var(--measure)}
+
+/* Case study: chapter text */
+.mod{margin-top:clamp(120px,14vw,200px)}
+.mod-text{display:grid;grid-template-columns:var(--cols);gap:var(--gap);margin-bottom:clamp(48px,6vw,80px)}
+.mod-text h2{font-weight:500;font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-spacing:-.03em;margin-top:14px;max-width:14ch}
+.mod-text .body{padding-top:34px}
+.mod-text .body p{color:var(--body);max-width:var(--measure)}
+.mod-text .body p+p{margin-top:1em}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:56px}
+.trio div{border-top:1px solid var(--line);padding-top:18px}
+.trio h3{font-weight:500;font-size:17px;margin-bottom:8px}
+.trio p{font-size:15px;color:var(--mute);max-width:var(--measure)}
+
+/* Case study: the one light section (quote, results, what I learned) */
+.panel-dark{background:var(--paper);color:var(--paper-ink);margin:clamp(120px,14vw,200px) calc(50% - 50vw) 0;padding:clamp(100px,12vw,180px) calc(50vw - 50%)}
+.panel-dark .eyebrow{color:var(--paper-mute)}
+.panel-dark blockquote{font-weight:500;font-size:clamp(30px,3.6vw,56px);line-height:1.12;letter-spacing:-.03em;max-width:20ch;margin-top:24px}
+.panel-dark cite{display:block;font-style:normal;font-size:15px;color:var(--paper-mute);margin-top:28px}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:48px}
+.numbers div{border-top:1px solid var(--paper-line);padding-top:18px}
+.numbers b{display:block;font-weight:500;font-size:clamp(44px,5vw,80px);letter-spacing:-.04em;line-height:1}
+.numbers span{display:block;font-size:15px;color:var(--paper-mute);margin-top:12px;max-width:20ch}
+.panel-dark .note{font-size:14px;color:var(--paper-mute);margin-top:24px;max-width:var(--measure)}
+.learn{display:grid;grid-template-columns:var(--cols);gap:var(--gap);margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--paper-line);padding-top:32px}
+.learn h3{font-weight:500;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;line-height:1.1;max-width:14ch}
+.learn .body p{color:#3d3c39;max-width:var(--measure)}
+.learn .body p+p{margin-top:1em}
+.panel-dark .ph{color:var(--paper-mute)}
+
+/* Case study: next project, fills with that project's color on hover */
+.next{position:relative;z-index:0;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:calc(clamp(100px,12vw,160px) + 48px) 0 calc(clamp(120px,14vw,200px) + 40px)}
+body:has(a.next) .footer{margin-top:0}
+.next::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--next-accent,var(--ink));opacity:0;transition:opacity .2s;z-index:-1}
+.next:hover,.next:focus-visible{color:var(--on-accent);outline:none}
+.next:hover::before,.next:focus-visible::before{opacity:1}
+.next:hover .eyebrow,.next:focus-visible .eyebrow{color:var(--on-accent)}
+.next-copy{display:flex;flex-direction:column}
+.next .eyebrow{color:var(--mute)}
+.next-name{font-weight:500;font-size:clamp(44px,7vw,112px);letter-spacing:-.045em;line-height:.95;margin-top:12px}
+.next-cta{font-size:14px}
+.next-cta span{display:inline-block;margin-left:8px;transition:transform .2s var(--ease)}
+.next:hover .next-cta span{transform:translateX(4px)}
+
+/* Grid placement: main content on columns 1 to 8, secondary content on 9 to 12 */
+.facts>div{grid-column:span 4}
+.list-head>:nth-child(1),.row>:nth-child(1){grid-column:1/9}
+.list-head>:nth-child(2),.row>:nth-child(2){grid-column:9/12}
+.list-head>:nth-child(3),.row>:nth-child(3){grid-column:12/13}
+.p-title>:nth-child(1),.mod-text>:nth-child(1),.learn>:nth-child(1),.sec>:nth-child(1){grid-column:1/9}
+.p-title>:nth-child(2),.mod-text>:nth-child(2),.learn>:nth-child(2),.sec>:nth-child(2){grid-column:9/13}
+/* About: longer copy gets a wider measure, starting on column 7 (the same line as the second image in a pair) */
+@media (min-width:901px){[data-page="about"] .sec>:nth-child(1){grid-column:1/7}[data-page="about"] .sec>:nth-child(2){grid-column:7/13}[data-page="about"] .sec .copy p{max-width:none}}
+@media (min-width:901px){:is([data-page="contact"],[data-page="modules"]) .sec>:nth-child(1){grid-column:1/7}:is([data-page="contact"],[data-page="modules"]) .sec>:nth-child(2){grid-column:7/13}}
+
+@media (max-width:900px){
+  :is(.p-title,.mod-text,.learn,.sec)>:is(:nth-child(1),:nth-child(2)),.p-title>*,.mod-text>*,.learn>*,.sec>*,.facts>div{grid-column:1/-1}
+  .p-title,.mod-text,.learn,.sec,.facts{grid-template-columns:minmax(0,1fr)}
+  .p-title{gap:32px}
+  .mod-text .body{padding-top:8px}
+  .pair,.duo,.trio,.numbers{grid-template-columns:1fr}
+  .duo[style]{grid-template-columns:1fr !important}
+  .phones{display:flex;gap:16px;width:auto;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .phones::-webkit-scrollbar{display:none}
+  .phones>*{flex:0 0 72%;min-width:0;scroll-snap-align:start}
+  .list-head>:nth-child(1),.row>:nth-child(1){grid-column:1/10}
+  .list-head>:nth-child(3),.row>:nth-child(3){grid-column:10/13}
+  .row-role,.list-head span:nth-child(2){display:none}
+  .detail-card,.detail-text{grid-column:1/-1}
+  .detail-card{aspect-ratio:16/9}
+}
+@media (max-width:600px){
+  .menu-btn{display:grid}
+  .header{position:relative}
+  .nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:8px var(--gutter) 24px;border-bottom:1px solid var(--line);font-size:20px}
+  .nav a{padding:10px 0}
+  .menu-open .nav{display:flex}
+  .menu-open .menu-btn .icon-open{display:none}
+  .menu-open .menu-btn .icon-close{display:block}
+  .rows li{flex-direction:column;gap:2px}
+  .rows span:last-child{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .js .lines>span,.js .reveal,.js .stage.reveal .shot{opacity:1;transform:none}
+}
+
+/* Review aid: page switcher. Remove before launch. */
+@media (max-width:600px){
