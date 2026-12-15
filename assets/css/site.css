@@ -159,6 +159,7 @@ button.row{width:100%;font:inherit;color:inherit;text-align:left;background:none
 /* Case study: work shown big, edge to edge on a slightly lighter stage.
    Full-bleed trick: negative margin out to the window edge, equal padding back in,
    so the content inside lines up exactly with the page grid. */
+html{overflow-x:clip} /* 100vw panels include the scrollbar width, which let the page slide sideways */
 .stage{background:var(--panel);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:clamp(24px,6vw,104px) calc(50vw - 50%)}
 .stage + .stage{margin-top:2px}
 .shot{border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
@@ -174,6 +175,10 @@ video.shot{display:block;width:100%;height:auto;background:#000}
 .mod-label{display:flex;justify-content:space-between;gap:24px;padding:56px 0 16px;font-size:14px;color:var(--mute)}
 .mod-label b{font-weight:500;color:var(--ink)}
 .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);width:calc((100% - 11 * var(--gap)) / 12 * 8 + 7 * var(--gap));margin:0 auto}
+.phones.labeled{gap:clamp(16px,2.6vw,50px)}
+.phones figure{margin:0}
+.phones figure .shot{display:block;width:100%;height:auto}
+.phones figcaption{margin-top:clamp(14px,1.6vw,28px);font-size:clamp(17px,1.4vw,26px);line-height:1.25;color:var(--ink)}
 .cap{font-size:14px;color:var(--mute);margin-top:16px;max-width:var(--measure)}
 
 /* Case study: chapter text */
